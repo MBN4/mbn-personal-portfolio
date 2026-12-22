@@ -7,7 +7,7 @@ export const SITE = {
   email: "",
   github: "https://github.com/MBN4",
   linkedin: "https://www.linkedin.com/in/bilal-nadeem-2016833a7/",
-  fiverr: "https://www.fiverr.com/mbbiillaall",
+  whatsapp: "https://wa.me/923234600597",
 };
 
 export const JOURNEY = [

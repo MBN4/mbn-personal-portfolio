@@ -128,7 +128,8 @@ export const PROJECTS: Project[] = [
     summary: "Spinners and falling blocks that count every bump.", stack: ["Unity", "C#"] },
   { slug: "guess-the-number", name: "Guess the Number", kind: "Games", year: 2024, shots: 0, repo: gh("Guess-The-Number"),
     summary: "A first Unity project: a number game with one script.", stack: ["Unity", "C#"] },
-  { slug: "design", name: "Studio page", kind: "Websites", year: 2023, shots: 1, repo: gh("Design"),
+  // Screenshot hidden until the "experinces" typo in it is fixed; then set shots back to 1.
+  { slug: "design", name: "Studio page", kind: "Websites", year: 2023, shots: 0, repo: gh("Design"),
     summary: "A studio homepage in plain HTML, CSS and JavaScript.", stack: ["JavaScript"] },
 ];
 

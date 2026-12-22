@@ -30,7 +30,7 @@ const person = {
   jobTitle: "Software Engineer",
   worksFor: { "@type": "Organization", name: "Clustox" },
   url: SITE.url,
-  sameAs: [SITE.github, SITE.linkedin, SITE.fiverr],
+  sameAs: [SITE.github, SITE.linkedin],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
