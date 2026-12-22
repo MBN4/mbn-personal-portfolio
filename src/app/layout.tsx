@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: title, template: "%s, by Bilal Nadeem" },
   description: SITE.description,
+  // The site is already dark; stop the Dark Reader extension from recolouring it.
+  other: { "darkreader-lock": "true" },
   authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: { title, description: SITE.description, url: SITE.url, siteName: SITE.name, type: "website" },
   twitter: { card: "summary_large_image", title, description: SITE.description },

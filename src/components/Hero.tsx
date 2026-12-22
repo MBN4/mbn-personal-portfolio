@@ -17,7 +17,7 @@ export function Hero() {
   const go = useRef(false);
   const count = useRef<HTMLSpanElement>(null);
 
-  // First visit: the name grows from hairline to full weight as the scene downloads, then the page opens.
+  // While loading, the name grows from hairline to full weight as the scene downloads, then the page opens.
   useEffect(() => {
     const state = document.documentElement.dataset;
     const host = section.current;
@@ -41,11 +41,6 @@ export function Hero() {
       go.current = true;
       state.loading = "done";
       window.dispatchEvent(new Event("loader-done"));
-      try {
-        sessionStorage.setItem("seen", "1");
-      } catch {
-        // Without storage the loader simply shows again next time.
-      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -63,7 +58,7 @@ export function Hero() {
 
         {/* Shown until the 3D scene takes over, and kept if WebGL is unavailable. */}
         <div ref={portrait} className="hero-portrait">
-          <Image src="/images/portrait.webp" alt="Portrait of Bilal Nadeem" fill preload quality={88} sizes="(max-width: 700px) 130vw, 80vh" />
+          <Image src="/images/bilal-portrait.webp" alt="Portrait of Bilal Nadeem" fill preload quality={88} sizes="(max-width: 700px) 130vw, 80vh" />
         </div>
         <HeroScene section={section} portrait={portrait} motion={motion} onReady={onReady} loadedRef={loaded} goRef={go} />
 
