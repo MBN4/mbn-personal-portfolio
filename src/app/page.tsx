@@ -3,7 +3,9 @@ import { Featured } from "@/components/Featured";
 import { Hero } from "@/components/Hero";
 import { Intro } from "@/components/Intro";
 import { Journey } from "@/components/Journey";
+import { Playground } from "@/components/Playground";
 import { ProjectIndex } from "@/components/ProjectIndex";
+import { Resume } from "@/components/Resume";
 import { Tools } from "@/components/Tools";
 
 export default function Home() {
@@ -16,6 +18,8 @@ export default function Home() {
         <ProjectIndex />
         <Tools />
         <Journey />
+        <Resume />
+        <Playground />
       </main>
       <Contact />
     </>

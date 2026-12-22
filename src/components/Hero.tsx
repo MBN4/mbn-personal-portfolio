@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotion } from "@/lib/motion";
+import { SITE } from "@/lib/site";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -49,9 +50,10 @@ export function Hero() {
   return (
     <section id="top" ref={section} className="hero" data-ready={ready}>
       <div className="hero-stage">
-        <p className="hero-intro">
-          I build web platforms, mobile apps and AI tools, from the database to the last pixel.
-        </p>
+        <div className="hero-intro">
+          <p>I build web platforms, mobile apps and AI tools, from the database to the last pixel.</p>
+          <a className="button" href={SITE.cv} download="Bilal-Nadeem-CV.pdf">Download CV</a>
+        </div>
         <p className="hero-hint">
           Everything circling here is something I made. Drag to spin it, or pick one to open it.
         </p>

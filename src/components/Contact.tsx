@@ -80,6 +80,7 @@ export function Contact() {
           )}
           <li><a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></li>
           <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
+          <li><a href={SITE.cv} download="Bilal-Nadeem-CV.pdf">Download my CV</a></li>
           <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">Read my code on GitHub</a></li>
         </ul>
       </div>
