@@ -58,7 +58,7 @@ export function Hero() {
 
         {/* Shown until the 3D scene takes over, and kept if WebGL is unavailable. */}
         <div ref={portrait} className="hero-portrait">
-          <Image src="/images/bilal-nadeem.webp" alt="Portrait of Bilal Nadeem" fill preload quality={88} sizes="(max-width: 700px) 130vw, 80vh" />
+          <Image src="/images/bilal-nadeem-portrait.webp" alt="Portrait of Bilal Nadeem" fill preload quality={88} sizes="(max-width: 700px) 130vw, 80vh" />
         </div>
         <HeroScene section={section} portrait={portrait} motion={motion} onReady={onReady} loadedRef={loaded} goRef={go} />
 
