@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotion } from "@/lib/motion";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
@@ -13,6 +13,43 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const motion = useMotion();
   const onReady = useCallback(() => setReady(true), []);
+  const loaded = useRef(0);
+  const go = useRef(false);
+  const count = useRef<HTMLSpanElement>(null);
+
+  // First visit: the name grows from hairline to full weight as the scene downloads, then the page opens.
+  useEffect(() => {
+    const state = document.documentElement.dataset;
+    const host = section.current;
+    let raf = 0;
+    let shown = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      if (state.loading !== "on" || !host) {
+        go.current = true;
+        return;
+      }
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      shown = Math.min(loaded.current, shown + dt / 1.7);
+      host.style.setProperty("--p", String(shown * shown * (3 - 2 * shown)));
+      if (count.current) count.current.textContent = `${Math.round(shown * 100)}%`;
+      if (shown < 1) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      go.current = true;
+      state.loading = "done";
+      window.dispatchEvent(new Event("loader-done"));
+      try {
+        sessionStorage.setItem("seen", "1");
+      } catch {
+        // Without storage the loader simply shows again next time.
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <section id="top" ref={section} className="hero" data-ready={ready}>
@@ -28,9 +65,12 @@ export function Hero() {
         <div ref={portrait} className="hero-portrait">
           <Image src="/images/portrait.webp" alt="Portrait of Bilal Nadeem" fill preload quality={88} sizes="(max-width: 700px) 130vw, 80vh" />
         </div>
-        <HeroScene section={section} portrait={portrait} motion={motion} onReady={onReady} />
+        <HeroScene section={section} portrait={portrait} motion={motion} onReady={onReady} loadedRef={loaded} goRef={go} />
 
         <div className="hero-shade" />
+        <div className="loader" aria-hidden="true">
+          <span ref={count}>0%</span>
+        </div>
         <h1 className="hero-name">
           <span>Bilal</span> <span>Nadeem</span>
         </h1>

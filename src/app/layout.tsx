@@ -34,7 +34,8 @@ const person = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
-      <body>
+      {/* Browser extensions often add attributes to body before React loads. */}
+      <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <a href="#main" className="skip">Skip to content</a>

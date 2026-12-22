@@ -32,4 +32,6 @@ npm run build
 - `year` is when the repository was last updated.
 - Projects without a `repo` link have a comment explaining why.
 - The nav has a pause button for motion. It starts paused when the visitor's system asks for reduced motion.
+- The loader shows once per browser session, on the home page only. To see it again, open a private window.
+- `portrait.webp` has the crown of the hair painted in, because the source photo is cropped there.
 - Without WebGL, the hero shows a still portrait.
