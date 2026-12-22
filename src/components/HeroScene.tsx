@@ -10,6 +10,10 @@ type Props = {
   portrait: RefObject<HTMLDivElement | null>;
   motion: boolean;
   onReady: () => void;
+  /** Share of the scene downloaded, 0 to 1. The loader reads it. */
+  loadedRef: RefObject<number>;
+  /** The opening move waits for this. */
+  goRef: RefObject<boolean>;
 };
 
 const FOV = 35;
@@ -59,7 +63,7 @@ const portraitFragment = /* glsl */ `
 
 const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
 
-export default function HeroScene({ section, portrait, motion, onReady }: Props) {
+export default function HeroScene({ section, portrait, motion, onReady, loadedRef, goRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const motionRef = useRef(motion);
@@ -82,6 +86,7 @@ export default function HeroScene({ section, portrait, motion, onReady }: Props)
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     } catch {
+      loadedRef.current = 1;
       return; // The still portrait stays in place.
     }
 
@@ -161,6 +166,7 @@ export default function HeroScene({ section, portrait, motion, onReady }: Props)
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
       last = now;
       const moving = motionRef.current;
+      if (!started && goRef.current) started = now;
       const age = started ? (now - started) / 1000 : 0;
       const intro = moving ? easeOut(age / 2.2) : 1;
 
@@ -207,14 +213,16 @@ export default function HeroScene({ section, portrait, motion, onReady }: Props)
     wakeRef.current = wake;
 
     const loader = new THREE.TextureLoader();
+    let count = 0;
     const load = async (url: string) => {
       const t = await loader.loadAsync(url);
+      loadedRef.current = ++count / (RING.length + 1);
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       return t;
     };
 
-    Promise.all([load("/images/portrait.webp"), ...RING.map((n) => load(`/ring/${n}.webp`))])
+    Promise.all([load("/images/bilal-portrait.webp"), ...RING.map((n) => load(`/ring/${n}.webp`))])
       .then(([main, ...maps]) => {
         if (disposed) {
           [main, ...maps].forEach((t) => t.dispose());
@@ -247,11 +255,11 @@ export default function HeroScene({ section, portrait, motion, onReady }: Props)
           ring.add(m);
         });
         layout();
-        started = performance.now();
         onReady();
       })
       .catch(() => {
         // A failed download leaves the still portrait showing.
+        loadedRef.current = 1;
       });
 
     const track = (e: PointerEvent) => {
@@ -327,7 +335,7 @@ export default function HeroScene({ section, portrait, motion, onReady }: Props)
       face.material.dispose();
       renderer.dispose();
     };
-  }, [section, portrait, onReady, router]);
+  }, [section, portrait, onReady, loadedRef, goRef, router]);
 
   return (
     <>

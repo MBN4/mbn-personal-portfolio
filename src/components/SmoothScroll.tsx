@@ -9,7 +9,14 @@ export function SmoothScroll() {
   useEffect(() => {
     if (!motion) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
-    return () => lenis.destroy();
+    // Hold the page still while the loader is up.
+    const start = () => lenis.start();
+    if (document.documentElement.dataset.loading === "on") lenis.stop();
+    window.addEventListener("loader-done", start);
+    return () => {
+      window.removeEventListener("loader-done", start);
+      lenis.destroy();
+    };
   }, [motion]);
   return null;
 }
