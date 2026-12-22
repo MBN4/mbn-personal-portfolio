@@ -78,8 +78,8 @@ export function Contact() {
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </li>
           )}
-          <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a></li>
-          <li><a href={SITE.fiverr} target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a></li>
+          <li><a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></li>
+          <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
           <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">Read my code on GitHub</a></li>
         </ul>
       </div>
