@@ -1,31 +1,23 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import ProofStrip from "@/components/ProofStrip";
-import About from "@/components/About";
-import Work from "@/components/Work";
-import ExpertiseJourney from "@/components/ExpertiseJourney";
-import Journey from "@/components/Journey";
-import Skills from "@/components/Skills";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MotionToggle from "@/components/MotionToggle";
+import { Contact } from "@/components/Contact";
+import { Featured } from "@/components/Featured";
+import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
+import { Journey } from "@/components/Journey";
+import { ProjectIndex } from "@/components/ProjectIndex";
+import { Tools } from "@/components/Tools";
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main>
+      <main id="main">
         <Hero />
-        <ProofStrip />
-        <About />
-        <Work />
-        <ExpertiseJourney />
+        <Intro />
+        <Featured />
+        <ProjectIndex />
+        <Tools />
         <Journey />
-        <Skills />
-        <Contact />
       </main>
-      <Footer />
-      <MotionToggle />
+      <Contact />
     </>
   );
 }

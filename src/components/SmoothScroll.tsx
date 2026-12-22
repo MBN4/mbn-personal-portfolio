@@ -1,37 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { useMotionOn } from "@/lib/motion-context";
+import { useEffect } from "react";
+import { useMotion } from "@/lib/motion";
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-  const { motionOn } = useMotionOn();
-
+export function SmoothScroll() {
+  const motion = useMotion();
   useEffect(() => {
-    if (!motionOn) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    let frame: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-    frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [motionOn]);
-
-  return <>{children}</>;
+    if (!motion) return;
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
+    return () => lenis.destroy();
+  }, [motion]);
+  return null;
 }
