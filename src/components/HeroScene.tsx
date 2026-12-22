@@ -222,7 +222,7 @@ export default function HeroScene({ section, portrait, motion, onReady, loadedRe
       return t;
     };
 
-    Promise.all([load("/images/bilal-portrait.webp"), ...RING.map((n) => load(`/ring/${n}.webp`))])
+    Promise.all([load("/images/bilal-nadeem.webp"), ...RING.map((n) => load(`/ring/${n}.webp`))])
       .then(([main, ...maps]) => {
         if (disposed) {
           [main, ...maps].forEach((t) => t.dispose());
