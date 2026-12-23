@@ -24,7 +24,7 @@ npm run build
 
 **Put it in the hero ring:** add a 720×450 copy to `public/ring` and its name to `RING`.
 
-**Replace the CV:** put the new PDF at `public/Bilal-Nadeem-CV.pdf`, an image of its first page at `public/images/cv-page.webp`, and update `RESUME` in `src/lib/site.ts`.
+**Replace the CV:** put the new PDF at `public/Bilal-Nadeem-CV.pdf`, an image of its first page at `public/images/cv-page-2.webp` (use a new file name and change it in `src/components/Resume.tsx`), and update `RESUME` in `src/lib/site.ts`.
 
 **Change the "What are we building?" blocks:** edit `THINGS` and `EXTRAS` in `src/components/Playground.tsx`.
 

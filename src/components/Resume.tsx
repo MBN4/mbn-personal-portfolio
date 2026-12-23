@@ -122,7 +122,7 @@ export function Resume() {
           {[0, 1, 2].map((i) => (
             <div key={i} className="letter-fold">
               <div className="letter-face">
-                <Image src="/images/cv-page.webp" alt="" width={1100} height={1424} sizes="(max-width: 900px) 90vw, 42vw" style={{ top: `${i * -100}%` }} />
+                <Image src="/images/cv-page-2.webp" alt="" width={1100} height={1424} sizes="(max-width: 900px) 90vw, 42vw" style={{ top: `${i * -100}%` }} />
               </div>
               <div className="letter-back" />
             </div>
