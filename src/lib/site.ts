@@ -15,6 +15,7 @@ export const SITE = {
 export const RESUME = [
   { what: "Associate software engineer", where: "Clustox, Lahore", when: "Nov 2024 to now" },
   { what: "Web and mobile app developer", where: "Akhuwat, Lahore", when: "Jun to Dec 2023" },
+  { what: "MS Data Science", where: "Superior University, Lahore", when: "Oct 2026 to now" },
   { what: "BS Computer Science", where: "Government College University, Faisalabad", when: "2020 to 2024" },
   { what: "Azure AI Fundamentals", where: "Microsoft", when: "Aug 2022" },
 ];
