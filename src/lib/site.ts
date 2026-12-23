@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Bilal Nadeem",
-  url: "https://bilal-nadeem-portfolio.vercel.app",
+  url: "https://bilal-portfolio-website-coral.vercel.app",
   description:
     "Bilal Nadeem is a full-stack software engineer at Clustox. He builds web platforms, mobile apps and AI tools end to end.",
   // Shown first in the contact section. Leave empty to hide it.
