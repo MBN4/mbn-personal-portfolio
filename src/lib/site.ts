@@ -42,3 +42,6 @@ export const JOURNEY = [
     body: "Multi-tenant platforms, a pharmacy system, video tools and AI workspaces, while studying for an MS in Data Science.",
   },
 ];
+
+/** Dots in the research scene, and the number in its heading. */
+export const DOTS = 12000;

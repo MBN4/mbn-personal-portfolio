@@ -15,6 +15,7 @@ npm run build
 | --- | --- |
 | Projects, case studies, hero ring | `src/lib/projects.ts` |
 | Links, contact email, journey | `src/lib/site.ts` |
+| Research section text | `src/components/Research.tsx` (the 3D scene is `src/lib/research.ts`) |
 | Introduction text | `src/components/Intro.tsx` |
 | Colours, type, layout | `src/app/globals.css` |
 
